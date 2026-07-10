@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Скрипты оператора — полная версия</title>
+    <style>
+        /* ----- ОБЩИЕ СТИЛИ (космос) ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0b0a1a;
+            font-family: 'Segoe UI', 'Roboto', sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+            background-image: radial-gradient(ellipse at 20% 50%, rgba(72, 0, 255, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(255, 0, 200, 0.08) 0%, transparent 60%);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #14132b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #7b2ffc, #ff2d95);
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ----- ШАПКА ----- */
+        .header {
+            text-align: center;
+            padding: 30px 20px 20px;
+        }
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff2d95, #7b2ffc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(123, 47, 252, 0.3);
+            letter-spacing: 2px;
+        }
+        .header p {
+            color: #a0a0c0;
+            font-size: 1.1rem;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        /* ----- ССЫЛКИ (вставь свои) ----- */
+        .links-bar {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 45, 149, 0.25);
+            border-radius: 16px;
+            padding: 18px 25px;
+            margin: 10px 0 25px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 15px 25px;
+        }
+        .links-bar span {
+            color: #c0b0e0;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .links-bar a {
+            color: #00d4ff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 6px 18px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 30px;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            background: rgba(0, 212, 255, 0.05);
+        }
+        .links-bar a:hover {
+            background: rgba(0, 212, 255, 0.15);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* ----- ПОИСК ----- */
+        .search-box {
+            margin-bottom: 25px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 16px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(123, 47, 252, 0.4);
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(5px);
+            color: #fff;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            outline: none;
+        }
+        .search-box input::placeholder {
+            color: #6666aa;
+        }
+        .search-box input:focus {
+            border-color: #ff2d95;
+            box-shadow: 0 0 30px rgba(255, 45, 149, 0.15);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* ----- ВКЛАДКИ ----- */
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 12px 28px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            color: #a0a0c0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            backdrop-filter: blur(5px);
+        }
+        .tab-btn:hover {
+            background: rgba(255, 45, 149, 0.1);
+            color: #fff;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(255, 45, 149, 0.25), rgba(123, 47, 252, 0.25));
+            border-color: #ff2d95;
+            color: #fff;
+            box-shadow: 0 0 30px rgba(255, 45, 149, 0.1);
+        }
+
+        /* ----- КОНТЕНТ ВКЛАДОК ----- */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ----- КАРТОЧКИ СПРАВОЧНИКА ----- */
+        .category-block {
+            margin-bottom: 30px;
+        }
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff2d95;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(255, 45, 149, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin-bottom: 14px;
+            transition: all 0.2s;
+            border-left: 3px solid #7b2ffc;
+            cursor: pointer;
+        }
+        .card:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 45, 149, 0.3);
+            transform: translateX(4px);
+        }
+        .card .client {
+            color: #ffb0d0;
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+        .card .client::before {
+            content: "👤 ";
+        }
+        .card .operator {
+            color: #b0d0ff;
+            font-size: 1rem;
+            line-height: 1.5;
+            padding-left: 5px;
+        }
+        .card .operator::before {
+            content: "💬 ";
+            color: #00d4ff;
+        }
+        /* подсветка при клике */
+        .card.highlight {
+            border-left-color: #ff2d95;
+            background: rgba(255, 45, 149, 0.1);
+            box-shadow: 0 0 25px rgba(255, 45, 149, 0.1);
+        }
+
+        /* ----- СЦЕНАРИЙ (пошаговый) ----- */
+        .flow-container {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(123, 47, 252, 0.2);
+            position: relative;
+        }
+        /* история шагов */
+        .breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            padding: 10px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #8888bb;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .breadcrumb span {
+            color: #c0b0e0;
+        }
+        .breadcrumb .step-name {
+            color: #00d4ff;
+            font-weight: 600;
+        }
+        .breadcrumb .arrow {
+            color: #555577;
+        }
+
+        .flow-operator-box {
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 16px;
+            padding: 22px 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid #00d4ff;
+        }
+        .flow-operator-box .label {
+            color: #00d4ff;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .flow-operator-box .text {
+            color: #f0f0ff;
+            font-size: 1.15rem;
+            line-height: 1.6;
+        }
+
+        .flow-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .flow-options .hint {
+            color: #8888bb;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .flow-btn {
+            padding: 14px 22px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 45, 149, 0.2);
+            background: rgba(255, 45, 149, 0.05);
+            color: #ffc0dd;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-weight: 500;
+        }
+        .flow-btn:hover {
+            background: rgba(255, 45, 149, 0.15);
+            border-color: #ff2d95;
+            transform: translateX(5px);
+            box-shadow: 0 0 20px rgba(255, 45, 149, 0.05);
+        }
+
+        /* кнопки управления всегда видны */
+        .flow-controls {
+            margin-top: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 20px;
+        }
+        .flow-controls button {
+            padding: 12px 28px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            color: #a0a0c0;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .flow-controls button:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+        .flow-controls .btn-primary {
+            background: linear-gradient(135deg, rgba(255, 45, 149, 0.2), rgba(123, 47, 252, 0.2));
+            border-color: #ff2d95;
+            color: #fff;
+        }
+        .flow-controls .btn-primary:hover {
+            box-shadow: 0 0 30px rgba(255, 45, 149, 0.15);
+        }
+
+        /* ----- ШАБЛОН ЦЕН ----- */
+        .price-template {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        .price-template h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+        .price-template code {
+            display: block;
+            background: #14132b;
+            padding: 20px;
+            border-radius: 12px;
+            color: #b0d0ff;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            white-space: pre-wrap;
+            word-break: break-all;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            margin-top: 10px;
+            line-height: 1.8;
+        }
+        .price-template .note {
+            color: #a0a0c0;
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(255, 45, 149, 0.05);
+            border-radius: 10px;
+            border-left: 3px solid #ff2d95;
+        }
+
+        /* ----- РЕЗУЛЬТАТЫ ПОИСКА ----- */
+        .no-result {
+            color: #8888bb;
+            padding: 30px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* ----- АДАПТИВ ----- */
+        @media (max-width: 700px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            .tab-btn {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+            .card {
+                padding: 14px 16px;
+            }
+            .flow-operator-box .text {
+                font-size: 1rem;
+            }
+            .flow-controls button {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ШАПКА -->
+        <div class="header">
+            <h1>🌌 Скрипты оператора</h1>
+            <p>Вся информация на руках — нажимай, читай, иди дальше</p>
+        </div>
+
+        <!-- БЛОК ССЫЛОК (вставьте свои ссылки вместо #) -->
+        <div class="links-bar">
+            <span>📎 ПОЛЕЗНЫЕ ССЫЛКИ:</span>
+            <a href="#" target="_blank">📋 Каталог (Кг Ассортимент)</a>
+            <a href="#" target="_blank">🎥 Видео: СМС-рассыльщик</a>
+            <a href="#" target="_blank">🗺️ Видео: Геокодер</a>
+            <a href="#" target="_blank">📦 Сайт с фото товаров</a>
+        </div>
+
+        <!-- ПОИСК -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Введите фразу клиента (например: &quot;почему без листьев&quot; или &quot;дорого&quot;)..." oninput="globalSearch()" />
+        </div>
+
+        <!-- ВКЛАДКИ -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="tab-flow">📞 Сценарий (по шагам)</button>
+            <button class="tab-btn" data-tab="tab-ref">📚 Справочник по темам</button>
+            <button class="tab-btn" data-tab="tab-price">💰 Шаблон цен</button>
+        </div>
+
+        <!-- ВКЛАДКА 1: СЦЕНАРИЙ -->
+        <div id="tab-flow" class="tab-content active">
+            <div class="flow-container" id="flowContainer">
+                <!-- динамически -->
+            </div>
+        </div>
+
+        <!-- ВКЛАДКА 2: СПРАВОЧНИК -->
+        <div id="tab-ref" class="tab-content">
+            <div id="referenceContainer"></div>
+        </div>
+
+        <!-- ВКЛАДКА 3: ЦЕНЫ -->
+        <div id="tab-price" class="tab-content">
+            <div class="price-template">
+                <h3>⚙️ Настройка цен (шаблон для любых товаров)</h3>
+                <p style="color:#c0b0e0; margin-bottom:10px;">
+                    Ниже цены для <strong>Черешни</strong> (пример). Меняйте цифры в коде в разделе <code>PRICES</code>.
+                </p>
+                <code id="priceCodeBlock"></code>
+                <div class="note">
+                    <strong>✨ Как поменять:</strong> откройте <code>index.html</code>, найдите <code>// === ЦЕНЫ ===</code> и измените числа.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================================================================
+        // ====================== ЦЕНЫ =====================================
+        // ================================================================
+        const PRICES = {
+            oneYear: 599,
+            twoYear: 799,
+            packaging: 195,
+            delivery: 350,
+            total2: 2338,
+            total3: 2732,
+            total4: 3526,
+            total5: 4300,
+            total6: 4644
+        };
+
+        // ================================================================
+        // ============== СЦЕНАРИЙ (все шаги) =============================
+        // ================================================================
+        const flowSteps = {
+            'start': {
+                id: 'start',
+                name: 'Начало',
+                operator: `Добрый день, (Имя клиента)! Меня зовут Нафиса, звоню из питомника. Вы недавно оставляли заявку на саженцы черешни. Вам сейчас удобно разговаривать?`,
+                options: [
+                    { text: '✅ Да, удобно.', next: 'ask_experience' },
+                    { text: '⏰ Нет, неудобно.', next: 'busy' },
+                    { text: '❓ Кто это? / Откуда номер?', next: 'who_is' },
+                    { text: '🚫 Мне не интересно.', next: 'not_interested' }
+                ]
+            },
+            'busy': {
+                id: 'busy',
+                name: 'Клиент занят',
+                operator: `Понимаю. Подскажите, пожалуйста, когда вам будет удобно? Я перезвоню в назначенное время. (ВСЕГДА назначаем конкретное время! Клиент не может перезвонить нам сам)`,
+                options: [
+                    { text: '📞 Перезвоните через 30 минут.', next: 'ask_experience' },
+                    { text: '📞 Перезвоните через час.', next: 'ask_experience' },
+                    { text: '📞 Завтра утром.', next: 'ask_experience' }
+                ]
+            },
+            'who_is': {
+                id: 'who_is',
+                name: 'Кто это?',
+                operator: `Меня зовут Нафиса, звоню из питомника плодовых растений. Вы оставляли заявку через нашу рекламу, поэтому я связываюсь с вами, чтобы помочь подобрать сорт и оформить заказ.`,
+                options: [
+                    { text: '✅ А, понял. Да, удобно.', next: 'ask_experience' },
+                    { text: '❌ Я не оставлял заявку.', next: 'not_interested' }
+                ]
+            },
+            'not_interested': {
+                id: 'not_interested',
+                name: 'Отказ',
+                operator: `Поняла вас. Приношу извинения за беспокойство. Хорошего дня! (Завершаем разговор)`,
+                options: []
+            },
+            'ask_experience': {
+                id: 'ask_experience',
+                name: 'Опыт клиента',
+                operator: `Отлично. Подскажите, пожалуйста, вы уже выращиваете черешню или только планируете посадить?`,
+                options: [
+                    { text: '🌳 Уже выращиваю.', next: 'ask_sort' },
+                    { text: '🌱 Только хочу начать.', next: 'ask_sort' },
+                    { text: '🏢 У меня свой питомник / теплица.', next: 'transfer_specialist' }
+                ]
+            },
+            'transfer_specialist': {
+                id: 'transfer_specialist',
+                name: 'Профессионал',
+                operator: `Поняла. В вашем случае лучше проконсультироваться со специалистом по профессиональным посадкам. Я передам ваши контакты руководителю, и с вами свяжутся. (Завершаем разговор)`,
+                options: []
+            },
+            'ask_sort': {
+                id: 'ask_sort',
+                name: 'Выбор сорта',
+                operator: `Прекрасно. Вы уже выбрали сорт или хотите, чтобы я помогла подобрать?`,
+                options: [
+                    { text: '🍒 Помогите выбрать.', next: 'choose_preference' },
+                    { text: '📌 Я знаю сорт (назову).', next: 'specific_sort' },
+                    { text: '🏆 Какой сорт самый лучший / сладкий / крупный?', next: 'best_sort' }
+                ]
+            },
+            'specific_sort': {
+                id: 'specific_sort',
+                name: 'Конкретный сорт',
+                operator: `Отлично. (Название сорта) есть в наличии. Сколько саженцев планировали заказать?`,
+                options: [
+                    { text: '1️⃣ Один.', next: 'one_piece' },
+                    { text: '2️⃣ Два.', next: 'quantity_2' },
+                    { text: '3️⃣ Три.', next: 'quantity_3' },
+                    { text: '4️⃣ Четыре или больше.', next: 'quantity_4_plus' }
+                ]
+            },
+            'choose_preference': {
+                id: 'choose_preference',
+                name: 'Предпочтения',
+                operator: `Конечно. Подскажите, что для вас важнее: сладкие ягоды, крупные плоды или ранний урожай?`,
+                options: [
+                    { text: '🍬 Сладкие ягоды.', next: 'recommend_sweet' },
+                    { text: '🍎 Крупные плоды.', next: 'recommend_big' },
+                    { text: '🌞 Ранний урожай.', next: 'recommend_early' },
+                    { text: '🤷 Без разницы.', next: 'recommend_any' }
+                ]
+            },
+            'recommend_sweet': {
+                id: 'recommend_sweet',
+                name: 'Совет: сладкий',
+                operator: `Тогда рекомендую сорт (название сорта). Он очень сладкий, сочный и один из самых популярных. Сколько саженцев оформить?`,
+                options: [
+                    { text: '1️⃣ Один.', next: 'one_piece' },
+                    { text: '2️⃣ Два.', next: 'quantity_2' },
+                    { text: '3️⃣ Три.', next: 'quantity_3' },
+                    { text: '4️⃣ Четыре или больше.', next: 'quantity_4_plus' }
+                ]
+            },
+            'recommend_big': {
+                id: 'recommend_big',
+                name: 'Совет: крупный',
+                operator: `Тогда отлично подойдет сорт (название сорта). Он дает крупные плоды и хороший урожай. Сколько саженцев оформить?`,
+                options: [
+                    { text: '1️⃣ Один.', next: 'one_piece' },
+                    { text: '2️⃣ Два.', next: 'quantity_2' },
+                    { text: '3️⃣ Три.', next: 'quantity_3' },
+                    { text: '4️⃣ Четыре или больше.', next: 'quantity_4_plus' }
+                ]
+            },
+            'recommend_early': {
+                id: 'recommend_early',
+                name: 'Совет: ранний',
+                operator: `Тогда рекомендую сорт (название сорта). Он начинает плодоносить раньше большинства. Сколько саженцев оформить?`,
+                options: [
+                    { text: '1️⃣ Один.', next: 'one_piece' },
+                    { text: '2️⃣ Два.', next: 'quantity_2' },
+                    { text: '3️⃣ Три.', next: 'quantity_3' },
+                    { text: '4️⃣ Четыре или больше.', next: 'quantity_4_plus' }
+                ]
+            },
+            'recommend_any': {
+                id: 'recommend_any',
+                name: 'Совет: любой',
+                operator: `Тогда я рекомендую (название сорта). Это один из самых популярных и проверенных сортов. Сколько саженцев оформить?`,
+                options: [
+                    { text: '1️⃣ Один.', next: 'one_piece' },
+                    { text: '2️⃣ Два.', next: 'quantity_2' },
+                    { text: '3️⃣ Три.', next: 'quantity_3' },
+                    { text: '4️⃣ Четыре или больше.', next: 'quantity_4_plus' }
+                ]
+            },
+            'best_sort': {
+                id: 'best_sort',
+                name: 'Какой лучший?',
+                operator: `Честно говоря, плохих сортов у нас нет. Все хорошо приживаются. Всё зависит от того, что для вас важнее: вкус, размер ягод или срок созревания. Давайте выберем вместе.`,
+                options: [
+                    { text: '🍬 Сладкие ягоды.', next: 'recommend_sweet' },
+                    { text: '🍎 Крупные плоды.', next: 'recommend_big' },
+                    { text: '🌞 Ранний урожай.', next: 'recommend_early' }
+                ]
+            },
+            'one_piece': {
+                id: 'one_piece',
+                name: '1 штука',
+                operator: `К сожалению, один саженец мы не отправляем. Но я могу предложить вам два двухлетних саженца по ${PRICES.twoYear} сом за каждый. Они начнут плодоносить примерно через год. Такой вариант подойдет? (Если категорически нет — предложите другие растения из ассортимента)`,
+                options: [
+                    { text: '✅ Хорошо, беру два.', next: 'packaging_intro' },
+                    { text: '❌ Нет, мне нужен только один.', next: 'not_interested' },
+                    { text: '🔄 А можно другие растения?', next: 'ask_sort' }
+                ]
+            },
+            'quantity_2': {
+                id: 'quantity_2',
+                name: '2 штуки',
+                operator: `Отличный выбор. Хочу предложить вам более выгодный вариант. Два двухлетних стоят ${PRICES.twoYear*2} сом. А если добавить еще один, общая стоимость составит ${PRICES.twoYear*3 + PRICES.packaging*3} сом. Разница всего ${(PRICES.twoYear*3 + PRICES.packaging*3) - (PRICES.twoYear*2 + PRICES.packaging*2)} сом, зато получите еще один полноценный саженец. Добавим третий?`,
+                options: [
+                    { text: '✅ Да, добавляем третий.', next: 'quantity_3' },
+                    { text: '❌ Нет, двух достаточно.', next: 'packaging_intro' }
+                ]
+            },
+            'quantity_3': {
+                id: 'quantity_3',
+                name: '3 штуки',
+                operator: `Отлично. Сейчас у нас действует акция: при покупке четырех саженцев пятый вы получаете бесплатно. Хотите воспользоваться предложением?`,
+                options: [
+                    { text: '✅ Да, хочу 4+1 в подарок.', next: 'promo_4_plus_1' },
+                    { text: '❌ Нет, оставляем 3.', next: 'packaging_intro' }
+                ]
+            },
+            'promo_4_plus_1': {
+                id: 'promo_4_plus_1',
+                name: 'Акция 4+1',
+                operator: `Прекрасно! Тогда пятый саженец бесплатно. Если добавить еще два саженца (всего 6 купленных + 1 подарок), доставка будет бесплатной. Хотите воспользоваться?`,
+                options: [
+                    { text: '✅ Да, беру 6 + подарок + бесплатная доставка.', next: 'packaging_intro' },
+                    { text: '❌ Нет, оставляем 4+1.', next: 'packaging_intro' }
+                ]
+            },
+            'quantity_4_plus': {
+                id: 'quantity_4_plus',
+                name: '4 и более',
+                operator: `Отлично! Тогда вы автоматически участвуете в акции: пятый саженец в подарок. Если добавите еще 2 (всего 6 купленных), доставка будет бесплатной. Оформляем?`,
+                options: [
+                    { text: '✅ Да, беру 6 + подарок + бесплатная доставка.', next: 'packaging_intro' },
+                    { text: '✅ Да, беру 4+1.', next: 'packaging_intro' },
+                    { text: '❌ Нет, беру только 4 (без акции).', next: 'packaging_intro' }
+                ]
+            },
+            'packaging_intro': {
+                id: 'packaging_intro',
+                name: 'Упаковка',
+                operator: `Отлично. Теперь расскажу про упаковку. Перед отправкой каждый саженец упаковывается в специальный влажный субстрат и проходит обработку. Стоимость упаковки — ${PRICES.packaging} сом за каждый саженец. Это обязательное условие для сохранности растения в пути.`,
+                options: [
+                    { text: '✅ Хорошо, понимаю.', next: 'delivery_intro' },
+                    { text: '❓ Почему платная?', next: 'packaging_why' }
+                ]
+            },
+            'packaging_why': {
+                id: 'packaging_why',
+                name: 'Зачем упаковка',
+                operator: `Это специальная упаковка с питательным субстратом и обработкой. Благодаря этому саженец безопасно переносит дорогу и не пересыхает. Это обязательная подготовка перед отправкой.`,
+                options: [
+                    { text: '✅ Хорошо, согласен.', next: 'delivery_intro' }
+                ]
+            },
+            'delivery_intro': {
+                id: 'delivery_intro',
+                name: 'Доставка',
+                operator: `Доставка осуществляется через Кыргыз Почту до ближайшего отделения. Обычно занимает до недели. Стоимость доставки ${PRICES.delivery} сом (если не попали под акцию с бесплатной доставкой). Вы сможете забрать заказ после получения СМС-уведомления.`,
+                options: [
+                    { text: '✅ Хорошо, оформляем.', next: 'address_confirm' },
+                    { text: '❓ А за неделю не испортится?', next: 'delivery_safe' }
+                ]
+            },
+            'delivery_safe': {
+                id: 'delivery_safe',
+                name: 'Безопасность доставки',
+                operator: `Нет. Благодаря специальной упаковке корневая система остается защищенной. Мы отправляем саженцы даже в Европу, где они едут по 2 месяца. Неделя — это вообще не срок, саженцы будут в полном порядке.`,
+                options: [
+                    { text: '✅ Хорошо, оформляем.', next: 'address_confirm' }
+                ]
+            },
+            'address_confirm': {
+                id: 'address_confirm',
+                name: 'Адрес и телефон',
+                operator: `Отлично! Давайте оформим заказ. Подскажите, пожалуйста, область, район, населенный пункт, улицу и номер дома. (Переспрашивайте, пока не станет ясно. Пишите строго: Город, Район, Улица, Дом). И это ваш актуальный номер телефона?`,
+                options: [
+                    { text: '✅ Да, всё верно.', next: 'total_sum' },
+                    { text: '📱 Нет, номер другой.', next: 'address_confirm' },
+                    { text: '📍 Отправьте на другой адрес.', next: 'address_confirm' }
+                ]
+            },
+            'total_sum': {
+                id: 'total_sum',
+                name: 'Итоговая сумма',
+                operator: `Отлично. Давайте проверим итоговую сумму. (Озвучьте точную сумму согласно вашему заказу, учитывая упаковку и доставку. Пример для черешни: 2 шт - ${PRICES.total2} сом, 3 шт - ${PRICES.total3} сом, 4+1 - ${PRICES.total4} сом, 5 - ${PRICES.total5} сом, 6+1+бесп.доставка - ${PRICES.total6} сом). Всё верно?`,
+                options: [
+                    { text: '✅ Да, всё верно.', next: 'final_confirm' },
+                    { text: '💰 Дорого.', next: 'price_objection' }
+                ]
+            },
+            'price_objection': {
+                id: 'price_objection',
+                name: 'Возражение по цене',
+                operator: `Понимаю вас. Но хороший саженец — это покупка на долгие годы. Мы отправляем качественный посадочный материал, который будет радовать вас долгие годы. Давайте еще раз посмотрим состав заказа.`,
+                options: [
+                    { text: '✅ Хорошо, оформляем.', next: 'final_confirm' }
+                ]
+            },
+            'final_confirm': {
+                id: 'final_confirm',
+                name: 'Подтверждение выкупа',
+                operator: `Замечательно! Подскажите, когда заказ поступит на почту, вы сможете его забрать? (ОБЯЗАТЕЛЬНО получите подтверждение "ДА"). Могу ли я рассчитывать, что вы обязательно получите посылку?`,
+                options: [
+                    { text: '✅ Да, обязательно заберу.', next: 'end_call' },
+                    { text: '❓ Не уверен.', next: 'price_objection' }
+                ]
+            },
+            'end_call': {
+                id: 'end_call',
+                name: 'Завершение',
+                operator: `Благодарю вас! Ваш заказ принят и передан в обработку. После отправки вы получите уведомление. Спасибо за доверие! Желаю хорошего дня! (Завершаем разговор)`,
+                options: []
+            }
+        };
+
+        // ================================================================
+        // ============== СПРАВОЧНИК (все вопросы-ответы) =================
+        // ================================================================
+        const referenceData = [{
+            category: '🌱 Начало разговора / Общие вопросы',
+            items: [
+                { client: 'Откуда у вас мой номер?', operator: 'Вы оставляли заявку через нашу рекламу, поэтому ваши контактные данные поступили к нам для оформления заказа.' },
+                { client: 'Я не оставлял заявку.', operator: 'Поняла вас. Возможно, произошла ошибка. Приношу извинения за беспокойство. Хорошего дня!' },
+                { client: 'Кто это?', operator: 'Меня зовут Нафиса, звоню из питомника плодовых растений. Вы оставляли заявку на саженцы черешни, поэтому я связываюсь с вами.' },
+                { client: 'Что вы хотели?', operator: 'Хотела помочь подобрать подходящий сорт и оформить ваш заказ.' },
+                { client: 'Уже купил.', operator: 'Отлично. Надеюсь, вы останетесь довольны покупкой. Хорошего дня!' },
+                { client: 'Мне не интересно.', operator: 'Поняла вас. Спасибо, что уделили время. Хорошего дня!' },
+                { client: 'Говорите быстрее.', operator: 'Конечно. Вы оставляли заявку на саженцы черешни. Я помогу подобрать подходящий сорт и оформить заказ.' },
+                { client: 'Я занят.', operator: 'Понимаю. Когда вам будет удобно уделить пару минут? Назначим конкретное время для перезвона.' },
+                { client: 'Я за рулем.', operator: 'Хорошо, не буду отвлекать. Когда вам будет удобно, чтобы я перезвонила?' },
+                { client: 'Я на работе.', operator: 'Конечно. Когда вам будет удобно спокойно поговорить?' },
+                { client: 'Слушаю.', operator: 'Вы оставляли заявку на саженцы черешни. Я помогу подобрать подходящий сорт и оформить заказ.' }
+            ]
+        }, {
+            category: '🍒 Выбор сорта / Характеристики',
+            items: [
+                { client: 'Какой сорт самый сладкий?', operator: 'Я рекомендую (название сорта). Он отличается очень сладкими и сочными ягодами.' },
+                { client: 'Какой самый крупный?', operator: 'Тогда рекомендую (название сорта). Он дает крупные плоды и отличный урожай.' },
+                { client: 'Какой лучше приживается?', operator: 'Все наши сорта имеют высокую приживаемость. При правильной посадке они одинаково хорошо растут, поэтому выбирайте любой.' },
+                { client: 'Чем они отличаются?', operator: 'Они отличаются вкусом, размером ягод, сроком созревания и урожайностью. Поэтому сорт выбираем исходя из ваших пожеланий.' },
+                { client: 'А вы какой себе посадили бы?', operator: 'Я бы выбрала (название сорта). Его очень часто выбирают наши покупатели, и отзывы о нем всегда хорошие.' },
+                { client: 'А какой самый урожайный?', operator: 'Рекомендую (название сорта). Он отличается стабильным и высоким урожаем.' },
+                { client: 'У вас все сорта есть?', operator: 'Большинство сортов есть в наличии. Если какого-то сорта временно нет, я обязательно предложу достойную замену.' },
+                { client: 'Этого сорта нет?', operator: 'К сожалению, сейчас его нет в наличии. Но могу предложить очень похожий сорт с такими же характеристиками — (название сорта).' },
+                { client: 'Нет, мне нужен именно этот.', operator: 'Понимаю вас. Тогда лучше дождаться его поступления. Если хотите, я могу передать информацию, чтобы с вами связались, когда он появится.' },
+                { client: 'Какой сорт самый лучший?', operator: 'Честно говоря, плохих сортов у нас нет. Все хорошо приживаются. Всё зависит от того, что для вас важнее: вкус, размер ягод или срок созревания.' },
+                { client: 'Какой сорт вы продаете чаще всего?', operator: 'Чаще всего выбирают (название сорта). Его ценят за отличный вкус, хорошую приживаемость и стабильный урожай.' },
+                { client: 'Для кого вы берете саженцы?', operator: 'Если для себя — рекомендую неприхотливый сорт. Если для родителей — надежный и урожайный.' }
+            ]
+        }, {
+            category: '📦 Внешний вид саженца (возражения)',
+            items: [
+                { client: 'Это такой же саженец, как на фотографии?', operator: 'На фотографии показано взрослое дерево, каким оно станет через несколько лет. Мы отправляем молодые здоровые саженцы, полностью готовые к посадке.' },
+                { client: 'Почему он такой маленький?', operator: 'Потому что это молодой саженец. Именно такие растения лучше всего приживаются и быстрее адаптируются после посадки.' },
+                { client: 'Почему на нем нет листьев?', operator: 'Перед отправкой листья удаляются специально, чтобы растение не теряло влагу во время перевозки. Это нормальная подготовка к транспортировке.' },
+                { client: 'Почему ветки обрезаны?', operator: 'Обрезка проводится специально перед отправкой. Она помогает саженцу легче перенести пересадку и быстрее пойти в рост.' },
+                { client: 'Он точно живой?', operator: 'Конечно. Перед отправкой каждый саженец проходит проверку. Мы отправляем только здоровый посадочный материал.' },
+                { client: 'Не засохнет в дороге?', operator: 'Нет. Корневая система упаковывается во влажный питательный субстрат, который сохраняет необходимую влагу во время перевозки.' },
+                { client: 'Приживется?', operator: 'При правильной посадке саженцы хорошо приживаются. Мы отправляем только качественный посадочный материал.' },
+                { client: 'Есть гарантия?', operator: 'Мы гарантируем, что отправляем здоровые саженцы, подготовленные к транспортировке. Важно также соблюдать рекомендации по посадке и уходу.' },
+                { client: 'Это привитый саженец?', operator: 'Да, мы отправляем сортовые привитые саженцы.' },
+                { client: 'Какая у него корневая система?', operator: 'Корневая система хорошо развита и перед отправкой надежно упаковывается для безопасной перевозки.' },
+                { client: 'Какой высоты саженец?', operator: 'Высота зависит от сорта и возраста, но все саженцы соответствуют своему возрасту и полностью готовы к посадке.' },
+                { client: 'Через сколько будет урожай?', operator: `Однолетние начинают плодоносить примерно через два года, двухлетние — примерно через год.` },
+                { client: 'Когда лучше сажать?', operator: 'Лучше всего высаживать в посадочный сезон. После получения желательно посадить саженец как можно быстрее.' },
+                { client: 'Можно посадить не сразу?', operator: 'Да, но желательно не откладывать надолго. Чем раньше посадите, тем быстрее саженец адаптируется.' },
+                { client: 'Как ухаживать?', operator: 'После посадки достаточно регулярно поливать растение и соблюдать обычный уход. При необходимости мы подскажем основные рекомендации.' },
+                { client: 'Нужно ли удобрение?', operator: 'После посадки можно использовать удобрения в соответствии с рекомендациями для плодовых деревьев. Главное — не превышать рекомендуемую дозировку.' },
+                { client: 'На каком расстоянии сажать?', operator: 'Расстояние зависит от сорта, но обычно между деревьями оставляют несколько метров, чтобы им было достаточно места для роста.' },
+                { client: 'Он переживет зиму?', operator: 'Да. При правильной посадке и уходе саженцы хорошо переносят зимний период.' },
+                { client: 'Он будет плодоносить каждый год?', operator: 'Да, при правильном уходе черешня ежегодно дает урожай.' },
+                { client: 'Это настоящий сорт?', operator: 'Да. Мы отправляем только сортовые саженцы.' },
+                { client: 'Можно посадить возле дома?', operator: 'Да, если дереву будет достаточно солнечного света и места для роста.' },
+                { client: 'Можно посадить осенью?', operator: 'Да, осенняя посадка подходит, если позволяет сезон и погодные условия.' },
+                { client: 'Можно посадить весной?', operator: 'Да, весенняя посадка также отлично подходит для черешни.' },
+                { client: 'А если я никогда раньше не сажал деревья?', operator: 'Не переживайте. Посадить саженец несложно, а при необходимости мы подскажем основные рекомендации.' },
+                { client: 'Сложно ухаживать?', operator: 'Нет. Черешня не требует сложного ухода. Главное — своевременный полив и обычный уход за деревом.' },
+                { client: 'Что входит в комплект?', operator: 'Вы получаете здоровый саженец, подготовленный к транспортировке и полностью готовый к посадке.' },
+                { client: 'Почему у вас покупают?', operator: 'Потому что мы отправляем качественные саженцы, тщательно готовим их к перевозке и сопровождаем клиента на всех этапах оформления заказа.' }
+            ]
+        }, {
+            category: '💰 Количество и цена',
+            items: [
+                { client: 'Почему один нельзя?', operator: `Это условия нашего питомника. Мы отправляем заказы только от двух саженцев. Если хотите, второй можно выбрать другого вида — яблоню, виноград или сирень.` },
+                { client: 'Мне второй не нужен.', operator: 'Понимаю. Тогда можно выбрать другое растение из нашего ассортимента. Так вы сможете оформить минимальный заказ и попробовать сразу несколько культур.' },
+                { client: 'Нет, мне нужен только один.', operator: 'К сожалению, в таком случае оформить заказ не получится. Если позже решите заказать два или больше, я с удовольствием помогу.' },
+                { client: 'Сколько стоит?', operator: `Есть два варианта. Однолетние саженцы стоят ${PRICES.oneYear} сом (урожай через 2 года). Двухлетние стоят ${PRICES.twoYear} сом (урожай через год). Какой вариант вас интересует?` },
+                { client: 'Цена на сайте настоящая?', operator: 'Да, цена на сайте актуальна. Она зависит только от возраста саженца.' },
+                { client: 'Почему двухлетние дороже?', operator: 'Потому что они старше, крепче и начинают плодоносить раньше.' },
+                { client: 'Какие лучше взять?', operator: 'Если хотите быстрее получить урожай, я рекомендую двухлетние. Именно их чаще всего выбирают наши покупатели.' },
+                { client: 'Дорого.', operator: 'Понимаю вас. Но хороший саженец — это покупка на долгие годы. Поэтому многие выбирают качественный посадочный материал, чтобы потом не переплачивать.' },
+                { client: 'У других дешевле.', operator: 'Возможно. Но важно сравнивать не только цену, а и качество саженцев. Мы отправляем здоровый посадочный материал, тщательно подготавливаем его к перевозке и надежно упаковываем.' },
+                { client: 'Я подумаю.', operator: 'Конечно. Подскажите, что именно вас останавливает? Цена, количество или выбор сорта? Давайте договоримся о конкретном времени перезвона.' },
+                { client: 'Нужно посоветоваться.', operator: 'Конечно. Когда вам будет удобно обсудить это с близкими? Давайте сразу договоримся, когда я смогу перезвонить (через 30 минут или завтра утром).' },
+                { client: 'Сейчас нет денег.', operator: 'Понимаю. Когда вам будет удобнее вернуться к этому вопросу? Я с удовольствием перезвоню в удобное для вас время.' },
+                { client: 'Позвоните позже.', operator: 'Конечно. Подскажите, пожалуйста, во сколько вам будет удобно принять мой звонок? (Назначаем конкретное время).' }
+            ]
+        }, {
+            category: '📦 Упаковка',
+            items: [
+                { client: 'Зачем нужна упаковка?', operator: `Чтобы корневая система не пересохла и саженец доехал до вас в хорошем состоянии.` },
+                { client: 'Почему упаковка платная?', operator: `Потому что это специальная упаковка с питательным субстратом и подготовкой саженца к перевозке. Стоимость ${PRICES.packaging} сом за штуку.` },
+                { client: 'Можно без упаковки?', operator: 'К сожалению, нет. Мы отправляем все саженцы только в специальной упаковке, чтобы сохранить их качество при перевозке.' },
+                { client: 'Это дорого.', operator: `Понимаю. Но именно упаковка защищает корни во время перевозки. Мы не хотим, чтобы саженец приехал поврежденным. Это всего ${PRICES.packaging} сом за надежную защиту.` },
+                { client: 'Что входит в упаковку?', operator: 'Защита корневой системы, влажный субстрат и подготовка саженца к безопасной транспортировке.' },
+                { client: 'А если без обработки?', operator: 'Мы отправляем все саженцы уже подготовленными. Это обязательная часть подготовки перед отправкой.' }
+            ]
+        }, {
+            category: '🚚 Доставка',
+            items: [
+                { client: 'Домой не привозите?', operator: 'Отправка осуществляется до отделения Кыргыз Почты. Забрать заказ можно после получения уведомления.' },
+                { client: 'Сколько стоит доставка?', operator: `Стоимость доставки ${PRICES.delivery} сом (или бесплатно при акции 6+1).` },
+                { client: 'Когда оплачивать?', operator: 'Оплата производится при получении заказа на почте.' },
+                { client: 'Сколько ждать?', operator: 'Обычно доставка занимает до одной недели.' },
+                { client: 'Почему так долго?', operator: 'Перед отправкой каждый саженец проходит подготовку, после чего заказ передается в почтовую службу. Мы называем реальные сроки.' },
+                { client: 'А за неделю саженец не испортится?', operator: 'Нет. Благодаря специальной упаковке корневая система остается защищенной и получает влагу во время перевозки.' },
+                { client: 'А если доставка задержится?', operator: 'Такое случается редко. Но даже в этом случае саженцы остаются защищенными благодаря упаковке.' },
+                { client: 'В мой город отправляете?', operator: 'Да. Мы отправляем заказы по всему Кыргызстану через Кыргыз Почту.' },
+                { client: 'Можно другой службой доставки?', operator: 'К сожалению, отправка осуществляется только через Кыргыз Почту.' },
+                { client: 'Можно забрать самостоятельно?', operator: 'К сожалению, оформляем только доставку через Кыргыз Почту.' },
+                { client: 'Когда отправите?', operator: 'После подтверждения заказа он передается в обработку и готовится к отправке.' },
+                { client: 'Я не смогу сразу забрать.', operator: 'Подскажите, пожалуйста, в течение нескольких дней после поступления вы сможете его получить? Лучше оформить, когда будете уверены.' },
+                { client: 'Можно узнать трек-номер?', operator: 'Если компания предоставляет трек-номер, мы обязательно сообщим его после отправки.' }
+            ]
+        }, {
+            category: '📝 Оформление заказа',
+            items: [
+                { client: 'Можно отправить на другой адрес?', operator: 'Конечно. Назовите, пожалуйста, адрес, на который будет удобно получить заказ.' },
+                { client: 'Отправьте родственникам.', operator: 'Конечно. Тогда оформим заказ на адрес ваших родственников.' },
+                { client: 'Можно на другое имя?', operator: 'Да, конечно. Назовите имя и фамилию получателя.' },
+                { client: 'Давайте проверим адрес.', operator: 'Конечно. (Полностью повторяет адрес.) Всё указано верно?' },
+                { client: 'Это мой актуальный номер?', operator: 'Если нет, подскажите актуальный номер телефона для уведомлений.' },
+                { client: 'Можно указать номер сына/дочери?', operator: 'Конечно. Продиктуйте, пожалуйста, номер телефона.' },
+                { client: 'Назовите адрес.', operator: 'Спрашиваю: область, район, населенный пункт, улица, дом. Переспрашиваю, пока не станет ясно. Записываю строго по формату.' }
+            ]
+        }, {
+            category: '✅ Завершение и подтверждение',
+            items: [
+                { client: 'Когда мне придет сообщение?', operator: 'После отправки заказа вам придет СМС с уведомлением, а когда посылка поступит на почту — еще одно сообщение.' },
+                { client: 'Как узнать, что заказ отправили?', operator: 'После отправки вы получите уведомление.' },
+                { client: 'А если не смогу забрать?', operator: 'Если возникнут обстоятельства, пожалуйста, заранее сообщите нам. Мы постараемся найти решение.' },
+                { client: 'Почему доставка не входит?', operator: 'Стоимость доставки рассчитывается почтовой службой отдельно и зависит от региона.' },
+                { client: 'Вы гарантируете выкуп?', operator: 'Я всегда спрашиваю: "Могу ли я рассчитывать, что вы заберете посылку?" и жду четкое ДА, прежде чем завершить разговор.' }
+            ]
+        }];
+
+        // ================================================================
+        // ====================== ЛОГИКА ===================================
+        // ================================================================
+
+        let flowHistory = [];
+        let currentStepId = 'start';
+
+        // --- Рендер сценария ---
+        function renderFlow(stepId, addHistory = true) {
+            const step = flowSteps[stepId];
+            if (!step) return;
+
+            if (addHistory && stepId !== currentStepId) {
+                flowHistory.push(currentStepId);
+            }
+            currentStepId = stepId;
+
+            const container = document.getElementById('flowContainer');
+
+            // Хлебные крошки
+            let breadHtml = `<div class="breadcrumb">`;
+            const historyNames = flowHistory.map(id => flowSteps[id]?.name || id);
+            const allSteps = [...historyNames, step.name];
+            allSteps.forEach((name, index) => {
+                if (index > 0) breadHtml += `<span class="arrow"> ➜ </span>`;
+                breadHtml += `<span class="step-name">${name}</span>`;
+            });
+            breadHtml += `</div>`;
+
+            // Основной блок
+            let html = breadHtml;
+            html += `
+                <div class="flow-operator-box">
+                    <div class="label">📢 ВЫ ГОВОРИТЕ:</div>
+                    <div class="text">${step.operator}</div>
+                </div>
+            `;
+
+            if (step.options && step.options.length > 0) {
+                html += `<div class="flow-options"><div class="hint">👇 КЛИЕНТ СКАЗАЛ — НАЖМИТЕ НА ФРАЗУ:</div>`;
+                step.options.forEach(opt => {
+                    html += `<button class="flow-btn" onclick="renderFlow('${opt.next}', true)">${opt.text}</button>`;
+                });
+                html += `</div>`;
+            } else {
+                html += `<div style="color:#8888bb; padding:15px; text-align:center;">🔚 Разговор завершён. Нажмите "Начать заново" для нового звонка.</div>`;
+            }
+
+            // Управление
+            html += `
+                <div class="flow-controls">
+                    <button class="btn-primary" onclick="renderFlow('start', false); flowHistory=[];">🔄 Начать заново</button>
+                    ${flowHistory.length > 0 ? `<button onclick="goBack()">⬅ Назад (к предыдущему)</button>` : ''}
+                </div>
+            `;
+
+            container.innerHTML = html;
+            container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function goBack() {
+            if (flowHistory.length > 0) {
+                const prev = flowHistory.pop();
+                renderFlow(prev, false);
+            }
+        }
+
+        // --- Рендер справочника ---
+        function renderReference(filter = '') {
+            const container = document.getElementById('referenceContainer');
+            let html = '';
+            let hasResults = false;
+
+            referenceData.forEach(cat => {
+                let itemsHtml = '';
+                let catHasItems = false;
+                cat.items.forEach(item => {
+                    const searchText = (item.client + ' ' + item.operator).toLowerCase();
+                    if (filter === '' || searchText.includes(filter.toLowerCase())) {
+                        itemsHtml += `
+                            <div class="card" onclick="this.classList.toggle('highlight')">
+                                <div class="client">${item.client}</div>
+                                <div class="operator">${item.operator}</div>
+                            </div>
+                        `;
+                        catHasItems = true;
+                        hasResults = true;
+                    }
+                });
+                if (catHasItems) {
+                    html += `
+                        <div class="category-block">
+                            <div class="category-title">${cat.category}</div>
+                            ${itemsHtml}
+                        </div>
+                    `;
+                }
+            });
+
+            if (!hasResults && filter !== '') {
+                html = `<div class="no-result">😕 Ничего не найдено по запросу «${filter}». Попробуйте другие слова.</div>`;
+            } else if (!hasResults) {
+                html = `<div class="no-result">📭 Здесь все вопросы и ответы из скриптов.</div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        // --- Глобальный поиск ---
+        function globalSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector('[data-tab="tab-ref"]').classList.add('active');
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById('tab-ref').classList.add('active');
+            renderReference(query);
+        }
+
+        // --- Обновить отображение цен ---
+        function updatePriceDisplay() {
+            const block = document.getElementById('priceCodeBlock');
+            if (block) {
+                block.textContent = `
+// ================ НАСТРОЙКА ЦЕН (редактируйте здесь) ================
+const PRICES = {
+    oneYear: ${PRICES.oneYear},   // однолетний
+    twoYear: ${PRICES.twoYear},   // двухлетний
+    packaging: ${PRICES.packaging},
+    delivery: ${PRICES.delivery},
+    total2: ${PRICES.total2},
+    total3: ${PRICES.total3},
+    total4: ${PRICES.total4},
+    total5: ${PRICES.total5},
+    total6: ${PRICES.total6}
+};
+// ====================================================================
+                `;
+            }
+        }
+
+        // --- Инициализация ---
+        renderFlow('start', false);
+        renderReference('');
+        updatePriceDisplay();
+
+        // Вкладки и поиск
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                document.getElementById(this.dataset.tab).classList.add('active');
+                if (this.dataset.tab === 'tab-ref') {
+                    const inp = document.getElementById('searchInput');
+                    renderReference(inp.value.trim());
+                }
+            });
+        });
+
+        document.getElementById('searchInput').addEventListener('input', function() {
+            if (this.value.trim() === '') {
+                renderReference('');
+            }
+        });
+
+        console.log('🚀 Полная версия скриптов загружена! Все вопросы и ответы на месте.');
+    </script>
+</body>
+</html>
